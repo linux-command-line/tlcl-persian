@@ -1,0 +1,27 @@
+name: مشکل در ساخت یا فایل PDF
+description: ساخت از منبع شکست می‌خورد، یا PDF ایراد ظاهری دارد
+title: "[ساخت/PDF] "
+labels: ["build"]
+body:
+  - type: dropdown
+    id: what
+    attributes:
+      label: مشکل کجاست؟
+      options:
+        - ساخت از منبع (make)
+        - فایل PDF منتشرشده
+        - گردش‌کار GitHub Actions
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: چه اتفاقی افتاد؟
+      description: پیام خطا یا شمارهٔ صفحه، و آنچه انتظار داشتید
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: سیستم و نسخهٔ TeX Live
+      description: خروجی `xelatex --version` را بنویسید

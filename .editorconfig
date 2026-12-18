@@ -1,0 +1,23 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{yml,yaml,json,py,cff}]
+indent_style = space
+indent_size = 2
+
+[*.py]
+indent_size = 4
+
+[Makefile]
+indent_style = tab
+
+[*.tex]
+indent_style = space
+indent_size = 2
+# در لیست‌های lstlisting ممکن است فاصلهٔ انتهای خط یا Tab معنا داشته باشد
+trim_trailing_whitespace = false

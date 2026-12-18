@@ -1,19 +1,51 @@
-TARGET   = linux-command-line
-MAIN     = main
-LATEXMK  = latexmk
+# ساخت کتاب «خط فرمان لینوکس» از منبع LaTeX (XeLaTeX + xepersian)
+#
+#   make            ساخت PDF  ->  build/tlcl-persian-1st-edition.pdf
+#   make check      بررسی ساختار منبع (بدون نیاز به TeX)
+#   make stats      آمار منبع
+#   make outline    ساخت دوبارهٔ docs/outline.md
+#   make watch      ساخت خودکار با هر ذخیره
+#   make clean      پاک‌کردن فایل‌های ساخت
+#
+# متغیرها:  make NAME=my-name   |   make PY=python
 
-all: $(TARGET).pdf
+NAME    ?= tlcl-persian-1st-edition
+MAIN    := main
+BUILD   := build
+LATEXMK ?= latexmk
+PY      ?= python3
 
-$(TARGET).pdf: $(MAIN).tex
-	$(LATEXMK) -xelatex -interaction=nonstopmode -halt-on-error $(MAIN).tex
-	@if [ -f $(MAIN).pdf ]; then mv -f $(MAIN).pdf $(TARGET).pdf; fi
+SOURCES := $(MAIN).tex $(wildcard preamble/*.tex parts/*.tex chapters/*.tex frontmatter/*.tex backmatter/*.tex) $(wildcard images/*) $(wildcard fonts/*.ttf)
+LMFLAGS := -xelatex -jobname=$(NAME) -outdir=$(BUILD) -interaction=nonstopmode -halt-on-error -file-line-error
 
-clean:
-	$(LATEXMK) -C
-	rm -f $(TARGET).pdf
-	rm -rf build
+.DEFAULT_GOAL := pdf
+
+all: pdf
+
+pdf: $(BUILD)/$(NAME).pdf
+
+$(BUILD)/$(NAME).pdf: $(SOURCES)
+	$(PY) tools/check.py --quiet
+	$(LATEXMK) $(LMFLAGS) $(MAIN).tex
+	@echo "PDF: $@"
+
+check:
+	$(PY) tools/check.py
+
+stats:
+	$(PY) tools/check.py stats
+
+outline:
+	$(PY) tools/check.py outline
 
 watch:
-	$(LATEXMK) -xelatex -pvc -interaction=nonstopmode $(MAIN).tex
+	$(LATEXMK) $(LMFLAGS) -pvc $(MAIN).tex
 
-.PHONY: all clean watch
+clean:
+	-$(LATEXMK) -C -outdir=$(BUILD) -jobname=$(NAME) $(MAIN).tex
+	rm -rf $(BUILD)
+
+help:
+	@sed -n '2,13p' Makefile
+
+.PHONY: all pdf check stats outline watch clean help

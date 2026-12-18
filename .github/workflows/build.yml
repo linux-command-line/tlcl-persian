@@ -1,0 +1,51 @@
+name: Build PDF
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/check.py
+
+  build:
+    name: Build PDF
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-xetex texlive-lang-arabic texlive-lang-other \
+            texlive-latex-extra texlive-fonts-recommended texlive-science latexmk
+      - name: Build
+        run: make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tlcl-persian-pdf
+          path: build/tlcl-persian-1st-edition.pdf
+          retention-days: 14
+      - name: Upload log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build/*.log
+          retention-days: 7

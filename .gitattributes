@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.tex text eol=lf diff=tex
+*.md text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+Makefile text eol=lf
+*.ttf binary
+*.png binary
+*.webp binary
+*.pdf binary
+
+# آمار زبان‌های گیت‌هاب: متن کتاب TeX است؛ قلم‌ها و تصویرها و مستندات به حساب نیایند
+fonts/** linguist-vendored
+images/** linguist-documentation
+docs/** linguist-documentation
+*.tex linguist-language=TeX

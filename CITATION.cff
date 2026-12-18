@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "اگر از این ترجمه استفاده می‌کنید، لطفاً به‌صورت زیر ارجاع دهید. If you use this translation, please cite it as below."
+title: "خط فرمان لینوکس (The Linux Command Line) — ترجمهٔ فارسی"
+version: 1.0.0
+license: CC-BY-NC-ND-3.0
+url: "https://linuxcli.ir"
+repository-code: "https://github.com/linux-command-line/tlcl-persian"
+abstract: "ترجمهٔ فارسی کتاب The Linux Command Line اثر ویلیام شاتس، با اجازهٔ کتبی نویسنده. Persian translation of the book on the Linux command line, the Bash shell and shell scripting."
+keywords:
+  - The Linux Command Line
+  - Persian translation
+  - Linux
+  - command line
+  - Bash
+  - shell scripting
+authors:
+  - family-names: Mehdinejad
+    given-names: Mohammad
+    website: "https://mohammadmehdinejad.ir"
+preferred-citation:
+  type: book
+  title: "The Linux Command Line (Persian edition)"
+  edition: "1st Persian edition, based on the 6th internet edition (24.11)"
+  authors:
+    - family-names: Shotts
+      given-names: William E.
+      name-suffix: Jr.
+  translators:
+    - family-names: Mehdinejad
+      given-names: Mohammad
+  languages:
+    - fas
+  url: "https://linuxcli.ir"
+  notes: "Translated with the written permission of the author. Original: https://linuxcommand.org/tlcl.php"

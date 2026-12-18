@@ -1,0 +1,6 @@
+# تنظیم latexmk برای ویرایشگرها (VS Code، TeXstudio، Overleaf و غیره)
+# ساخت دستی: make (نام و مسیر خروجی در Makefile مشخص شده است)
+$pdf_mode  = 5;                      # xelatex -> xdv -> pdf
+$xelatex   = 'xelatex -interaction=nonstopmode -halt-on-error -file-line-error %O %S';
+$out_dir   = 'build';
+$clean_ext = 'xdv synctex.gz';

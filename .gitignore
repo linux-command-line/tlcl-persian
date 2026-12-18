@@ -1,0 +1,32 @@
+# فایل‌های ساخت
+build/
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
+*.idx
+*.ilg
+*.ind
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# خروجی PDF در ریشه (PDF نهایی را از طریق Releases منتشر کنید)
+/*.pdf
+
+# ویرایشگر و سیستم‌عامل
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+__pycache__/
+*.pyc

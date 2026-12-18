@@ -1,0 +1,43 @@
+name: خطای ترجمه یا نگارش
+description: غلط املایی، ترجمهٔ نادرست، معادل فنی نامناسب، یا فرمان و خروجی خراب
+title: "[ترجمه] "
+labels: ["translation"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: فصل و بخش
+      description: مثلاً «فصل ۹، بخش تغییر مجوزها» یا chapters/chapter-09.tex
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: نوع مشکل
+      options:
+        - غلط املایی یا نگارشی
+        - ترجمهٔ نادرست یا ناروشن
+        - معادل فنی نامناسب یا ناهماهنگ
+        - فرمان یا خروجی خراب
+        - شکل یا جدول خراب
+        - لینک خراب
+        - دیگر
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: متنی که غلط است
+      description: همان‌طور که در کتاب آمده است
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: پیشنهاد شما
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: جملهٔ انگلیسی اصلی (اختیاری)

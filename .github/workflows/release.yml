@@ -1,0 +1,29 @@
+name: Attach PDF to release
+
+# با ساخت برچسب نسخه (مثلاً v1.1.0) PDF از روی منبع ساخته و به همان انتشار اضافه می‌شود.
+# روی برچسب‌های موجود (مثل v1.0.0) اجرا نمی‌شود.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-xetex texlive-lang-arabic texlive-lang-other \
+            texlive-latex-extra texlive-fonts-recommended texlive-science latexmk
+      - name: Build
+        run: make
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/tlcl-persian-1st-edition.pdf
+          generate_release_notes: true

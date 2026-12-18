@@ -1,0 +1,62 @@
+{
+ "parts": [
+  {
+   "file": "parts/part-01",
+   "first": 1,
+   "last": 10
+  },
+  {
+   "file": "parts/part-02",
+   "first": 11,
+   "last": 13
+  },
+  {
+   "file": "parts/part-03",
+   "first": 14,
+   "last": 23
+  },
+  {
+   "file": "parts/part-04",
+   "first": 24,
+   "last": 36
+  }
+ ],
+ "chapters": [
+  "What Is the Shell?",
+  "Navigation",
+  "Exploring the System",
+  "Manipulating Files and Directories",
+  "Working with Commands",
+  "Redirection",
+  "Seeing the World as the Shell Sees It",
+  "Advanced Keyboard Tricks",
+  "Permissions",
+  "Processes",
+  "The Environment",
+  "A Gentle Introduction to vi",
+  "Customizing the Prompt",
+  "Package Management",
+  "Storage Media",
+  "Networking",
+  "Searching for Files",
+  "Archiving and Backup",
+  "Regular Expressions",
+  "Text Processing",
+  "Formatting Output",
+  "Printing",
+  "Compiling Programs",
+  "Writing Your First Script",
+  "Starting a Project",
+  "Top-Down Design",
+  "Flow Control: Branching with if",
+  "Reading Keyboard Input",
+  "Flow Control: Looping with while / until",
+  "Troubleshooting",
+  "Flow Control: Branching with case",
+  "Positional Parameters",
+  "Flow Control: Looping with for",
+  "Strings and Numbers",
+  "Arrays",
+  "Exotica"
+ ]
+}
